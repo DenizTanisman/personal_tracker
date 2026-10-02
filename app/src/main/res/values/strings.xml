@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tracker</string>
+
+    <string name="widget_hub">Merkez</string>
+    <string name="widget_hub_desc">Saat, hava, takvim, plan ve para — tek widget, bölümler hâlinde</string>
+    <string name="widget_day_plan">Bugünün planı</string>
+    <string name="widget_day_plan_desc">Bekleyenler, şu an ve sıradakiler · tamam ve ertele</string>
+    <string name="widget_quarter">Çeyrek ilerlemesi</string>
+    <string name="widget_quarter_desc">Ders başına tempo çizgisi ve 12 haftalık şerit</string>
+    <string name="widget_week">Bu hafta</string>
+    <string name="widget_week_desc">Plana uyum, çalışılan saat ve günlük sütunlar</string>
+    <string name="widget_countdown">Sayaç</string>
+    <string name="widget_countdown_desc">Girdiğin tarihe kaç gün kaldı</string>
+</resources>

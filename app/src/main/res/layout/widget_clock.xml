@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The clock, ticked by the platform.
+
+    A `TextClock` is a @RemoteView, so it updates itself on the home screen with
+    no work from the app at all. Drawing the time as ordinary text would mean
+    refreshing the whole widget once a minute, for ever, to keep it from lying.
+-->
+<TextClock xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:format12Hour="HH:mm"
+    android:format24Hour="HH:mm"
+    android:textColor="@color/widget_ink"
+    android:textSize="22sp"
+    android:textStyle="bold" />

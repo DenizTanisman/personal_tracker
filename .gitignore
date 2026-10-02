@@ -1,0 +1,34 @@
+# Gradle
+.gradle/
+build/
+.kotlin/
+captures/
+.cxx/
+
+# Local configuration — never commit (0.4 GÜVENLİK PROTOKOLÜ)
+local.properties
+keystore.properties
+*.jks
+*.keystore
+!debug.keystore
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Rust
+core/target/
+core/generated/
+
+# Secrets / runtime artefacts
+*.env
+secrets/
+app/src/main/assets/models/*.gguf
+app/src/main/assets/models/*.onnx
+
+# Mac companion
+mac/node_modules/
+mac/dist/
+mac/src-tauri/target/
+mac/src-tauri/gen/

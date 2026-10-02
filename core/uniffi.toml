@@ -1,0 +1,3 @@
+[bindings.kotlin]
+package_name = "com.tanisman.tracker.core"
+cdylib_name = "ptcore"

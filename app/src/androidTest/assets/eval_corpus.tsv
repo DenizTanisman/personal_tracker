@@ -1,0 +1,38 @@
+# ÜR-07 — the corpus the search is measured against.
+# id	why	note	topic	subtopic	kind	from
+e01	Kira sözleşmesi yenilenecek	Ev sahibi temmuzda ZAM yapacağını söyledi, sözleşme 15 Ağustos'ta bitiyor.	Ev	Kira	note
+e02	Elektrik faturası geldi	Bu ay 840 TL. Geçen aya göre iki katı, klima yüzünden olabilir.	Ev	Fatura	note
+e03	Su faturası otomatik ödemeye bağlandı	Bankadan talimat verildi, artık elden ödenmeyecek.	Ev	Fatura	note
+e04	Yurt başvurusu son gün	Başvuru formu ve ikametgah belgesi gerekiyor.	Okul	Yurt	note
+e05	Rapor teslimi	Her hafta bir sayfa yazılacak, imza gerekiyor.	Okul	Kurs	note
+e06	Rust öğrenme kaynağı	Sahiplik ve ödünç alma konusunu en iyi anlatan yazı.	Yazılım	Rust	link	Ömer
+e07	Kotlin coroutines yazısı	Yapılandırılmış eşzamanlılık nasıl çalışıyor, örneklerle.	Yazılım	Kotlin	link
+e08	Android arka plan işleri	WorkManager kısıtları ve pil optimizasyonu hakkında.	Yazılım	Android	link
+e09	SQLite tam metin arama	FTS5 ve trigram tokenizer kullanımı anlatılıyor.	Yazılım	Veritabanı	link
+e10	Gömülü cihazda model çalıştırma	Telefonda küçük dil modeli çalıştırma denemeleri.	Yazılım	Yapay zeka	link	Ömer
+e11	İzmir otobüs bileti	Cuma akşamı 19:30 otobüsü, bilet alındı.	Seyahat		note
+e12	İstanbul'da buluşma	Ahmet ile pazar günü Kadıköy'de buluşacağız.	Seyahat		note	Ahmet
+e13	Ağrı Dağı yürüyüş notları	Yaz sonunda gidilecek, ekipman listesi çıkarılmalı.	Seyahat	Doğa	note
+e14	Doktor randevusu alındı	Salı 14:00, kan tahlili sonuçları ile gidilecek.	Sağlık		note
+e15	Spor salonu üyeliği bitiyor	Yenilemeden önce fiyat karşılaştırması yapılacak.	Sağlık		note
+e16	Kredi kartı ekstresi	Son ödeme tarihi ayın 12'si, asgari tutar ödenmeyecek.	Para	Kart	note
+e17	Maaş yattı	Bu ayın maaşı hesaba geçti, kira ayrıldı.	Para	Gelir	note
+e18	Abonelik iptali hatırlatması	Kullanılmayan müzik aboneliği iptal edilecek.	Para	Abonelik	note
+e19	Yatırım yazısı	Uzun vadeli birikim üzerine sakin bir yazı.	Para	Birikim	link
+e20	Çalışma planı çıkarılacak	Haftalık çalışma saatleri ve dersler netleştirilecek.	Okul	Plan	note
+e21	Çalışma masası alınacak	İkinci el bakılacak, ölçüler odaya uymalı.	Ev	Eşya	note
+e22	İş görüşmesi notları	Teknik görüşmede sistem tasarımı soruldu.	Kariyer		note
+e23	Özgeçmiş güncellenecek	Son projeler ve staj eklenecek, tek sayfa olacak.	Kariyer		note
+e24	Ömer'in gönderdiği makale	Dikkat mekanizması sade bir dille anlatılıyor.	Yazılım	Yapay zeka	link	Ömer
+e25	Ayşe'nin tavsiye ettiği kitap	Alışkanlıklar üzerine, kısa bölümlerden oluşuyor.	Kitap		link	Ayşe
+e26	Kitap listesi	Bu yıl okunacaklar, öncelik sırasıyla.	Kitap		note
+e27	Şarj aleti bozuldu	Yeni bir hızlı şarj aleti alınacak.	Eşya		note
+e28	Ekran görüntüsündeki fiyat	Telefonun kampanyalı fiyatı 42.000 TL görünüyordu.	Eşya		note
+e29	Yemek tarifi	Fırında sebze, düşük ateşte kırk dakika.	Yemek		note
+e30	Market alışverişi listesi	Süt, yumurta, zeytinyağı, deterjan.	Yemek		note
+e31	Namaz vakitleri tablosu	Yeni ay için yayınlanan tablo girilecek.	Günlük		note
+e32	Uyku düzeni bozuldu	Geç yatma alışkanlığı için erken alarm denenecek.	Sağlık		note
+e33	Araba muayenesi	Muayene tarihi yaklaşıyor, randevu alınacak.	Araç		note
+e34	Lastik değişimi	Kış lastikleri kasım ayında takılacak.	Araç		note
+e35	Sunum hazırlığı	Bitirme projesi sunumu için taslak çıkarılacak.	Okul	Proje	note
+e36	Proje deposu açıldı	Depo özel, sadece ben erişiyorum.	Yazılım	Proje	link

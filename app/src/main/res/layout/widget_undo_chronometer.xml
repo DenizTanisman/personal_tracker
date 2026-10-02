@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The ten-second undo countdown.
+
+    A `Chronometer` in count-down mode ticks inside the launcher's own process,
+    so the widget is not re-rendered once a second to move a number. Ten
+    re-layouts of the whole day list to animate one digit is exactly the kind of
+    thing that makes a widget show up in the battery report.
+-->
+<Chronometer xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/undo_chronometer"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:textSize="11sp"
+    android:textColor="@color/widget_ink_muted"
+    android:includeFontPadding="false"
+    android:format="%s sn" />

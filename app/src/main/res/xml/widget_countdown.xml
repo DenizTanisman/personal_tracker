@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    `configure` is what makes each instance its own countdown: the activity runs
+    before the widget appears, and cancelling it removes the widget rather than
+    leaving a blank square on the home screen.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:configure="com.tanisman.tracker.widget.CountdownConfigActivity"
+    android:description="@string/widget_countdown_desc"
+    android:initialLayout="@layout/glance_default_loading_layout"
+    android:minWidth="55dp"
+    android:minHeight="55dp"
+    android:minResizeWidth="55dp"
+    android:minResizeHeight="55dp"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="2"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />

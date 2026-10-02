@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Widget colour tokens, light.
+
+    Defined as resources rather than in Kotlin so that the platform resolves the
+    theme: a widget lives in the launcher's process and is redrawn by the system
+    on a theme change, and a colour chosen in code would need the widget to
+    re-render before it caught up.
+
+    Light and dark are written out separately and are NOT an inversion of each
+    other. Inverting a chart palette gives the right contrast and the wrong
+    meaning — the blue that reads as "done" on white reads as "disabled" on
+    black. Each value below was picked for its own surface.
+-->
+<resources>
+    <!-- The card a widget draws on. -->
+    <color name="widget_surface">#FCFCFB</color>
+    <!-- A row that is not the default state. -->
+    <color name="widget_surface_tint">#F2F1EE</color>
+    <color name="widget_ink">#0B0B0B</color>
+    <color name="widget_ink_muted">#52514E</color>
+    <color name="widget_ink_faint">#898781</color>
+    <!-- Hairlines and dividers. -->
+    <color name="widget_grid">#E1E0D9</color>
+    <!-- Completed work. The only thing this blue ever means. -->
+    <color name="widget_fill">#2A78D6</color>
+    <!-- Work that happened but was not planned. -->
+    <color name="widget_fill_light">#86B6EF</color>
+    <!-- Budgeted and not yet spent. -->
+    <color name="widget_track">#DCE9FA</color>
+    <!-- The pace mark. Maximum contrast in both themes. -->
+    <color name="widget_tick">#0B0B0B</color>
+    <color name="widget_good">#006300</color>
+    <!-- Below 3:1 on the light surface: never without its icon and word. -->
+    <color name="widget_warning">#FAB219</color>
+    <color name="widget_critical">#D03B3B</color>
+    <!-- Deferred by hand or by midnight. -->
+    <color name="widget_deferred">#EC835A</color>
+    <color name="widget_critical_tint">#FCEFEF</color>
+    <color name="widget_deferred_tint">#FDF1EC</color>
+    <color name="widget_active_tint">#EEF4FC</color>
+    <color name="widget_button">#F0EFEC</color>
+    <color name="widget_on_fill">#FFFFFF</color>
+</resources>

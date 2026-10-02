@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The container widget.
+
+    Resizable in both directions and deliberately larger by default than the
+    single-purpose widgets: it holds sections, and a two-cell hub can only hold
+    one of them. `SizeMode.Exact` in the widget means the section heights are
+    recomputed at whatever size the launcher settles on, so a weight of 2 means
+    the same proportion of the widget everywhere.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_hub_desc"
+    android:initialLayout="@layout/glance_default_loading_layout"
+    android:minWidth="180dp"
+    android:minHeight="180dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="110dp"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="5"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

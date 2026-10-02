@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        The money test mode (docs/PARA_TEST.md). Debug builds only: this source
+        set does not exist in release.
+    -->
+    <application>
+        <!--
+            Its adb entry point (scripts/para-test.sh). Exported so adb can
+            reach it, and guarded by DUMP, which the shell holds and no
+            installed app can be granted — so the only sender is someone at a
+            terminal with the emulator attached.
+        -->
+        <receiver
+            android:name="com.tanisman.tracker.debug.MoneyTestReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.tanisman.tracker.debug.MONEY_TEST" />
+            </intent-filter>
+        </receiver>
+
+        <!-- The bar over every screen: the date, a day either way, the panel. -->
+        <service
+            android:name="com.tanisman.tracker.debug.ParaTestOverlayService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Debug-only test controls drawn over the app" />
+        </service>
+
+        <!-- The full panel, opened from the bar. -->
+        <activity
+            android:name="com.tanisman.tracker.debug.ParaTestActivity"
+            android:exported="false"
+            android:label="Para test modu"
+            android:theme="@style/Theme.PersonalTracker"
+            android:windowSoftInputMode="adjustResize" />
+    </application>
+</manifest>

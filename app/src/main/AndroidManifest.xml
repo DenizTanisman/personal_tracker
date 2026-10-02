@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Enrichment fetches pages. Nothing else leaves the device. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <!--
+        The hub's weather slot. Coarse only, and the coordinates are rounded to
+        two decimals before they leave the device: forecast resolution is far
+        coarser than that, so precision buys nothing and costs a home address.
+    -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!--
+        The hub's app row ranks by launch count. A special-access grant the user
+        makes in Settings; without it the section says so rather than guessing.
+    -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+    <!-- Naming and launching the apps in a row or a folder. -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <application
+        android:name=".TrackerApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PersonalTracker"
+        android:usesCleartextTraffic="false"
+        tools:targetApi="34">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.PersonalTracker">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            C1 - the share target. Transparent theme so the host app stays
+            visible behind the capture sheet; excluded from recents so it never
+            looks like a second copy of the app.
+        -->
+        <!--
+            Standard launch mode on purpose: a share target should get a fresh
+            instance each time. `singleTask` with an empty task affinity would
+            reuse one and hand the second share an intent the activity has
+            already consumed.
+        -->
+        <activity
+            android:name=".capture.ShareCaptureActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.PersonalTracker.Transparent"
+            android:windowSoftInputMode="adjustResize|stateVisible">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- M12 - the overlay bubble. -->
+        <service
+            android:name=".overlay.BubbleService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Persistent capture overlay for a single-user sideloaded planner" />
+        </service>
+
+        <!-- M9 - alarms and their actions. -->
+        <receiver
+            android:name=".notify.BlockAlarmReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.tanisman.tracker.BLOCK_ALARM" />
+                <action android:name="com.tanisman.tracker.DAY_CLOSE" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name=".notify.BlockActionReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.tanisman.tracker.BLOCK_DONE" />
+                <action android:name="com.tanisman.tracker.BLOCK_SNOOZE" />
+            </intent-filter>
+        </receiver>
+        <!--
+            M20 - standing reminders, prayer times, the coverage watchdog and
+            the midnight rollover. All local alarms; none of them touch the
+            network.
+        -->
+        <receiver
+            android:name=".notify.ReminderAlarmReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.tanisman.tracker.REMINDER_ALARM" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name=".notify.PrayerAlarmReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.tanisman.tracker.PRAYER_ALARM" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name=".notify.PlanCoverageReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.tanisman.tracker.PLAN_COVERAGE" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name=".notify.SubscriptionAlarmReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.tanisman.tracker.SUBSCRIPTION_ALARM" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name=".notify.DailyRolloverReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.tanisman.tracker.DAILY_ROLLOVER" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".notify.BootReceiver"
+            android:exported="true"
+            android:directBootAware="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <!--
+                    CMD-001 requires re-arming on a manual clock change: every
+                    alarm here is anchored to a wall-clock time, and moving the
+                    clock silently moves all of them.
+                -->
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+        </receiver>
+
+        <!-- M10/M20 - four widgets. -->
+        <receiver
+            android:name=".widget.hub.HubReceiver"
+            android:exported="false"
+            android:label="@string/widget_hub">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_hub" />
+        </receiver>
+        <!--
+            Never exported. A widget cannot draw a popup, so this transparent
+            activity stands in for one — and an exported folder would let any
+            app on the phone ask this one to show a list and launch from it.
+        -->
+        <activity
+            android:name=".widget.hub.FolderActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.PersonalTracker.Transparent" />
+        <receiver
+            android:name=".widget.DayPlanReceiver"
+            android:exported="false"
+            android:label="@string/widget_day_plan">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_day_plan" />
+        </receiver>
+        <receiver
+            android:name=".widget.QuarterProgressReceiver"
+            android:exported="false"
+            android:label="@string/widget_quarter">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_quarter" />
+        </receiver>
+        <receiver
+            android:name=".widget.WeekReceiver"
+            android:exported="false"
+            android:label="@string/widget_week">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_week" />
+        </receiver>
+        <receiver
+            android:name=".widget.CountdownReceiver"
+            android:exported="false"
+            android:label="@string/widget_countdown">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_countdown" />
+        </receiver>
+
+        <!--
+            The two one-shot alarms the day plan widget needs: the undo window
+            closing, and an expanded row that was left open.
+        -->
+        <receiver
+            android:name=".widget.WidgetTickReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.tanisman.tracker.WIDGET_UNDO_EXPIRED" />
+                <action android:name="com.tanisman.tracker.WIDGET_COLLAPSE" />
+            </intent-filter>
+        </receiver>
+
+        <!--
+            Each countdown instance is configured before it appears. `exported`
+            because the launcher starts it; it takes no input but its own
+            widget id.
+        -->
+        <activity
+            android:name=".widget.CountdownConfigActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@style/Theme.PersonalTracker">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            WorkManager is initialised by Hilt, so the default initialiser is
+            removed rather than left to race with it.
+        -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
+
+    </application>
+</manifest>

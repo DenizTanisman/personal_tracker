@@ -1,0 +1,50 @@
+# ÜR-07 — what the search has to find, and in which rows.
+# query	expected ids (comma separated)	what it is checking
+kira	e01	plain word
+KİRA	e01	capitals, dotted i
+kıra	e01	dotless i typed instead of dotted
+kira sözleşmesi	e01	two words, both present
+zam	e01	the word is only in the note body
+ev sahibi	e01	a two-letter word beside a long one
+fatura	e02,e03	several rows, both in the folder
+elektrik	e02	body word
+CALISMA	e20,e21	no Turkish letters typed at all
+çalışma planı	e20	phrase over two fields
+sözleşme	e01	suffix: the note says "sözleşmesi"
+kitaplar	e26	suffix the other way round: the note says "kitap"
+fts5	e09	a token that only appears in a body
+trigram	e09	rare technical word
+model	e10	body word in a link
+dikkat mekanizması	e24	phrase in a body
+ömer	e06,e10,e24	a person, in the from field and in a title
+OMER	e06,e10,e24	the same person typed flat
+ayşe	e25	another person
+istanbul	e12	proper noun with a dotted capital
+İSTANBUL	e12	the same, shouted
+izmir	e11	proper noun in a title
+ağrı	e13	two Turkish letters in one word
+agri	e13	the same word typed flat
+bilet	e11	body and title
+randevu	e14,e33	two folders share a word
+doktor	e14	single hit
+maaş	e17	money word
+maas	e17	money word typed flat
+ekstre	e16	body word
+abonelik	e18	title word
+yatırım	e19	title word
+#Yazılım rust	e06	folder filter and a word
+#Ev fatura	e02,e03	folder filter narrows to two
+tür:link	e06,e07,e08,e09,e10,e19,e24,e25,e36	filter with no words at all
+kimden:Ömer	e06,e10,e24	who it came from
+kimden:Ayşe	e25	the other person
+tür:link yapay zeka	e10,e24	filter and words together
+proje	e35,e36	a word in two folders
+sunum	e35	single hit
+namaz	e31	single hit
+lastik	e34	single hit
+uyku	e32	single hit
+şarj	e27	Turkish letter at the start
+sarj	e27	the same, flat
+ekran görüntüsü	e28	phrase in a title
+fiyat	e28,e15	one in a title, one in a body
+kotlin -android	e07	an exclusion removes the other match
