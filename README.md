@@ -1,56 +1,58 @@
 # Tracker
 
-Çevrimdışı çalışan kişisel takip uygulaması: para defteri, notlar ve notlar
-arası bağlar, günlük plan. Tek kullanıcı, tek telefon, ağa çıkmaz.
+A personal tracking app that works offline: a money ledger, notes with links
+between them, and a daily plan. One user, one phone, no network access.
 
-## Mimari
+## Architecture
 
-**Olay günlüğü tek gerçek kaynaktır.** Her yazma, cihaz başına bir JSONL
-dosyasına ULID kimliğiyle eklenir (`files/log/events-*.jsonl`) ve asla
-değiştirilmez. Room/SQLCipher veritabanı yalnızca bir **projeksiyon**: dosyayı
-silip günlüğü yeniden katlamak aynı duruma varır, ve şema değiştiğinde yapılan
-şey göç değil yeniden kurmadır.
+**The event log is the single source of truth.** Every write is appended to a
+per-device JSONL file with a ULID (`files/log/events-*.jsonl`) and is never
+modified. The Room/SQLCipher database is only a **projection**: deleting the
+file and refolding the log reaches the same state, and when the schema changes
+the answer is a rebuild, not a migration.
 
-Bunun iki sonucu var ve ikisi de koda yansımış:
+This has two consequences, and both show up in the code:
 
-- **Düzeltme silme değildir.** Yanlış bir kayıt ters bir kayıtla düzeltilir;
-  geçmiş olduğu gibi kalır.
-- **Her işleyici idempotent olmak zorundadır.** Günlüğü dolu bir veritabanının
-  üstüne yeniden oynatmak, boş bir veritabanına oynatmakla aynı sonucu vermeli.
-  Bunu `ProjectorContractTest` sabitler.
+- **A correction is not a deletion.** A wrong entry is fixed with a reversing
+  entry; history stays as it was.
+- **Every handler must be idempotent.** Replaying the log on top of a populated
+  database must give the same result as replaying it on an empty one.
+  `ProjectorContractTest` pins this down.
 
-Para hesapları **Rust çekirdekte** (`core/`, UniFFI ile Kotlin'e açılır):
-nakit, taahhütler, ufuk, harcanabilir, günlük tavan, zarflar, gün gün bakiye
-tahmini. Çekirdeğe bir hesabın girme ölçütü dar — yanlış yuvarlamanın onarılamaz
-bir kayıt bırakması ve iki cihazın aynı sonucu üretmek zorunda olması.
+Money calculations live in the **Rust core** (`core/`, exposed to Kotlin via
+UniFFI): cash, commitments, horizon, spendable, daily cap, envelopes, and a
+day-by-day balance forecast. The bar for a calculation to enter the core is
+narrow — a wrong rounding would leave an unfixable record, and two devices
+must produce the same result.
 
-## Yapı
+## Layout
 
-| Dizin | Ne |
+| Directory | What |
 |---|---|
-| `app/` | Android uygulaması — Kotlin, Jetpack Compose, Hilt, WorkManager, Glance widget'ları |
-| `app/src/main/java/.../data/log/` | Olay günlüğü, olay tipleri ve yükleri |
-| `app/src/main/java/.../data/fold/` | Projektör: olayın tabloya ne anlama geldiği |
-| `app/src/main/java/.../data/search/` | FTS5 indeksi, Türkçe katlama, sorgu dili |
-| `app/src/main/java/.../ui/common/Kit.kt` | Ekranların paylaştığı tasarım bileşenleri |
-| `core/` | Rust çekirdek: para denklemleri, haftalık çizelgeleyici, günlük katlama |
+| `app/` | Android app — Kotlin, Jetpack Compose, Hilt, WorkManager, Glance widgets |
+| `app/src/main/java/.../data/log/` | Event log, event types and payloads |
+| `app/src/main/java/.../data/fold/` | Projector: what an event means for the tables |
+| `app/src/main/java/.../data/search/` | FTS5 index, Turkish case folding, query language |
+| `app/src/main/java/.../ui/common/Kit.kt` | Design components shared by the screens |
+| `core/` | Rust core: money equations, weekly scheduler, log folding |
 
-## Çalıştırmak
+## Running
 
 ```bash
-./gradlew :app:assembleDebug          # kur
-./gradlew :app:testDebugUnitTest      # JVM testleri
-cd core && cargo test                 # çekirdek testleri
+./gradlew :app:assembleDebug          # build
+./gradlew :app:testDebugUnitTest      # JVM tests
+cd core && cargo test                 # core tests
 ```
 
-`local.properties`, imza anahtarı ve haftalık plan dosyaları depoda yoktur.
-Hazır plan listesi `app/src/main/assets/plans/` klasörüne konan YAML
-dosyalarından okunur; boşsa içe aktarma ekranı yalnız dosyadan yüklemeyi sunar.
+`local.properties`, the signing key and the weekly plan files are not in the
+repo. The list of ready-made plans is read from YAML files placed in
+`app/src/main/assets/plans/`; if it is empty, the import screen only offers
+loading from a file.
 
-## Durum
+## Status
 
-Çalışan bir uygulama, günlük kullanımda. Arayüz Türkçe. Testler: JVM tarafında
-425, Rust tarafında 135.
+A working app in daily use. The UI is in Turkish. Tests: 425 on the JVM side,
+135 on the Rust side.
 
-Veri biçimi ve kararların gerekçeleri depo dışında, kişisel notlarda tutuluyor —
-bu depo uygulamanın kaynak kodudur.
+The data format and the reasoning behind decisions are kept outside the repo,
+in personal notes — this repo is the app's source code.
